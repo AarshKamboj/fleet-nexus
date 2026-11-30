@@ -1,4 +1,4 @@
-const fs = require('fs');
+﻿const fs = require('fs');
 const csv = require('csv-parser');
 const axios = require('axios');
 
@@ -27,10 +27,10 @@ fs.createReadStream('ev_data.csv')
       if (records.length === 0) return;
       const payload = records[idx % records.length];
 
-      axios.post('http://localhost:5000/api/v1/telemetry/ingest', payload)
+      axios.post(${process.env.TELEMETRY_API_URL || 'http://localhost:5000'}/api/v1/telemetry/ingest, payload)
         .then(res => {
-          const anomalyTag = res.data.isAnomaly ? '🚨 ANOMALY DETECTED' : 'OK';
-          console.log(`[KAGGLE STREAM] ${payload.vehicleId} | SoC: ${payload.soc}% | Temp: ${payload.cellTemp}°C | Status: ${anomalyTag}`);
+          const anomalyTag = res.data.isAnomaly ? 'ðŸš¨ ANOMALY DETECTED' : 'OK';
+          console.log(`[KAGGLE STREAM] ${payload.vehicleId} | SoC: ${payload.soc}% | Temp: ${payload.cellTemp}Â°C | Status: ${anomalyTag}`);
         })
         .catch(err => console.error('Streaming error (Express offline):', err.message));
 
