@@ -1,0 +1,7 @@
+﻿node_modules/
+target/
+dist/
+.env
+apache-maven-3.9.6/
+.vscode/
+*.log
